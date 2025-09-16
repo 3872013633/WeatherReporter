@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FEFEFE"
+    tools:context=".ui.urban.UrbanManagerActivity">
+
+    <FrameLayout
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/default_title"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:menu="@menu/urban_manager_toolbar"
+            app:navigationIcon="@drawable/urban_manager_back"
+            app:title="城市管理"
+            app:titleTextAppearance="@style/UrbanManagerToolbarTitle"/>
+        />
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/edit_title"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:titleTextAppearance="@style/UrbanManagerToolbarTitle">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/all"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="全选"
+                android:textColor="#0077EB"
+                android:layout_gravity="start"
+                android:layout_marginStart="24dp"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/select_item"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="选择项目"
+                android:textSize="16sp"
+                android:textColor="#040404"
+                android:layout_gravity="center"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/finish"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="完成"
+                android:textColor="#0077EB"
+                android:layout_gravity="end"
+                android:layout_marginEnd="24dp"
+                />
+
+        </com.google.android.material.appbar.MaterialToolbar>
+    </FrameLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/search"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        style="@style/UrbanManagerSearch"
+        android:text="搜索城市天气"
+        android:textColor="#999999"
+        android:gravity="start|center_vertical"
+        app:icon="@drawable/urban_manager_search"
+        app:iconTint="#999999"
+        app:iconGravity="textStart"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/urban_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="0.0"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="12dp"/>
+
+    <FrameLayout
+        android:id="@+id/urban_edit"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp">
+
+        <include layout="@layout/fragment_urban_manager_edit"
+            android:id="@+id/edit_fragment"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/urban_select"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

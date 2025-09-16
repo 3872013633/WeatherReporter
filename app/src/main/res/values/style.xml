@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="UrbanManagerSearch" parent="Widget.Material3.Button.TextButton">
+        <item name="android:background">@drawable/urban_manager_search_bottom_line</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
+    <style name="UrbanManagerToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#040404</item>
+    </style>
+
+    <style name="UrbanWeatherToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">#FBFFFF</item>
+    </style>
+
+</resources>

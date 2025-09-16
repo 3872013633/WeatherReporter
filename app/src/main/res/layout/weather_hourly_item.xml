@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/hourly_temperature"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="27℃"
+        android:textColor="#FEFEFE"
+        android:fontFamily="@font/inter_variablefont_opsz_wght"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        />
+
+    <ImageView
+        android:id="@+id/hourly_icon"
+        android:layout_width="match_parent"
+        android:layout_height="24dp"
+        android:src="@drawable/urban_weather_details_clear"
+        app:tint="#FEFEFE"
+        android:layout_marginTop="5dp"
+        />
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/hourly_time"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="现在"
+        android:textColor="#FEFEFE"
+        android:fontFamily="@font/inter_variablefont_opsz_wght"
+        android:layout_marginTop="5dp"
+        android:gravity="center"
+        />
+
+</LinearLayout>

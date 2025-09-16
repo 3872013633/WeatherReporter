@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="toolbar_button">#FEFFFF</color>
+    <color name="widely_used">#FEFEFE</color>
+    <color name="day_tab">#304790C5</color>
+    <color name="night_tab">#302A3F5E</color>
+</resources>

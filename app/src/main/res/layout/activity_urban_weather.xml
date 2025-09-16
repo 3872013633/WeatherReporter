@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/weather_details_night"
+    tools:context=".ui.urban.UrbanWeatherActivity">
+
+    <!--暂时无法完成MaterialToolbar折叠菜单栏定制的需求-->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:menu="@menu/urban_weather_toolbar"
+        app:navigationIcon="@drawable/urban_weather_manage_urban"
+        app:navigationIconTint="#FBFFFF"
+        app:titleCentered="true"
+        app:titleTextAppearance="@style/UrbanWeatherToolbarTitle" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomTitle">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/pm"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="4dp"
+                android:backgroundTint="@color/night_tab"
+                android:gravity="start|center_vertical"
+                android:paddingStart="12dp"
+                android:text="14"
+                android:textSize="12sp"
+                android:textColor="#FEFEFE"
+                android:fontFamily="@font/inter_variablefont_opsz_wght"
+                app:icon="@drawable/urban_weather_pm"
+                app:iconGravity="textStart"
+                app:iconTint="#FEFEFE"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/uvIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                app:layout_constraintTop_toBottomOf="@id/pm"
+                app:layout_constraintStart_toStartOf="parent"
+                android:backgroundTint="@color/night_tab"
+                android:text="最弱"
+                android:textSize="12sp"
+                android:textColor="#FEFEFE"
+                app:icon="@drawable/urban_weather_uv"
+                app:iconTint="#FEFEFE"
+                app:iconGravity="textStart"
+                android:layout_marginStart="16dp"
+                android:paddingStart="12dp"
+                android:gravity="start|center_vertical"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/weatherCondition"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/uvIcon"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="8dp"
+                android:text="小雨  19~23℃"
+                android:textSize="18sp"
+                android:textColor="#FEFEFE"
+                android:fontFamily="@font/inter_variablefont_opsz_wght"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/temperature"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                app:layout_constraintTop_toBottomOf="@id/weatherCondition"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintDimensionRatio="1:1"
+                android:text="19"
+                android:textColor="#FEFEFE"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_variablefont_opsz_wght"
+                android:gravity="center"
+                android:ellipsize="none"
+                android:includeFontPadding="false"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="200sp"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/apparentTemperature"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="@id/temperature"
+                app:layout_constraintStart_toEndOf="@id/temperature"
+                android:layout_marginBottom="16dp"
+                android:text="体感 "
+                android:textSize="10sp"
+                android:textColor="#FEFEFE"
+                android:fontFamily="@font/inter_variablefont_opsz_wght"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/apparentTemperatureVal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="@id/temperature"
+                app:layout_constraintStart_toEndOf="@id/apparentTemperature"
+                android:layout_marginBottom="16dp"
+                android:text="16℃"
+                android:textSize="10sp"
+                android:textColor="#FEFEFE"
+                android:fontFamily="@font/inter_variablefont_opsz_wght"
+                />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/Celsius"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="@id/temperature"
+                app:layout_constraintStart_toEndOf="@id/temperature"
+                android:layout_marginTop="12dp"
+                android:text="℃"
+                android:textSize="24sp"
+                android:textColor="#FEFEFE"
+                android:textStyle="bold"
+                android:fontFamily="@font/inter_variablefont_opsz_wght"
+                />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/hourlyTemperature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="300dp"
+                android:backgroundTint="#F4F4F4"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/dailyTemperature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/hourlyTemperature"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/dayed"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:layout_marginTop="8dp"/>
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/day1" />
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/day2" />
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/day3"/>
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/day4"/>
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/day5"/>
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/day6"/>
+
+                    <include layout="@layout/weather_everyday"
+                        android:id="@+id/day7"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/scan_more_weather"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:background="@android:color/transparent"
+                        android:text="查看更多天气 >"
+                        android:textSize="15dp"
+                        android:textColor="#FEFEFE"
+                        />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/apparentTemperatureComplete"
+                android:layout_width="135dp"
+                android:layout_height="160dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/dailyTemperature">
+
+                <include layout="@layout/weather_tab"
+                    android:id="@+id/apparentTemperatureCompleteLayout"
+                    />
+
+                <com.example.weatherreporter.ui.selfview.RainbowLineView
+                    android:id="@+id/apparentTemperatureLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_gravity="center"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/windDirection"
+                android:layout_width="135dp"
+                android:layout_height="160dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/dailyTemperature"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <include layout="@layout/weather_tab"
+                    android:id="@+id/windDirectionLayout"
+                    />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/weather_details_compass"
+                    android:layout_margin="24dp"
+                    android:layout_gravity="center"
+                    />
+
+                <com.example.weatherreporter.ui.selfview.ArrowView
+                    android:id="@+id/windArrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="36dp"
+                    android:layout_gravity="center"
+                    />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/humidity"
+                android:layout_width="135dp"
+                android:layout_height="160dp"
+                app:layout_constraintTop_toBottomOf="@id/apparentTemperatureComplete"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <include layout="@layout/weather_tab"
+                    android:id="@+id/humidityLayout"
+                    />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/uv"
+                android:layout_width="135dp"
+                android:layout_height="160dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/windDirection"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <include layout="@layout/weather_tab"
+                    android:id="@+id/uvLayout"
+                    />
+
+                <com.example.weatherreporter.ui.selfview.RainbowLineView
+                    android:id="@+id/uvLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_gravity="center"/>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/visibility"
+                android:layout_width="135dp"
+                android:layout_height="160dp"
+                app:layout_constraintTop_toBottomOf="@id/humidity"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <include layout="@layout/weather_tab"
+                    android:id="@+id/visibilityLayout"
+                    />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="24dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/weather_reporter_visibility"
+                    />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/airPressure"
+                android:layout_width="135dp"
+                android:layout_height="160dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/uv">
+
+                <include layout="@layout/weather_tab"
+                    android:id="@+id/airPressureLayout"
+                    />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/weather_details_dashboard"
+                    android:layout_marginBottom="24dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_gravity="center"
+                    />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/airQuality"
+                android:layout_width="match_parent"
+                android:layout_height="133dp"
+                app:layout_constraintTop_toBottomOf="@id/visibility"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/airQualityType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginStart="16dp"
+                    android:text="空气质量"
+                    android:textSize="12dp"
+                    android:textColor="#FEFEFE"
+                    />
+
+                <com.example.weatherreporter.ui.selfview.RainbowCircleView
+                    android:id="@+id/airQualityDegree"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_marginStart="42dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="16dp"
+                    android:layout_gravity="center_vertical|start"
+                    android:paddingTop="16dp"
+                    />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/airQualityVal"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_marginStart="42dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="16dp"
+                    android:layout_gravity="center_vertical|start"
+                    android:gravity="center_horizontal|bottom"
+                    android:paddingBottom="14dp"
+                    android:text="57"
+                    android:textSize="22sp"
+                    android:textColor="#FEFEFE"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_variablefont_opsz_wght"
+                    />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/airQualityComment"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_marginStart="42dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="16dp"
+                    android:layout_gravity="center_vertical|start"
+                    android:gravity="center"
+                    android:paddingBottom="18dp"
+                    android:text="轻度污染"
+                    android:textSize="14sp"
+                    android:textColor="#FEFEFE"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_variablefont_opsz_wght"
+                    />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:layout_marginEnd="82dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="40dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="PM2.5"
+                        android:textSize="12sp"
+                        android:textColor="#FEFEFE"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="40dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="PM10"
+                        android:textSize="12sp"
+                        android:textColor="#FEFEFE"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:layout_marginEnd="42dp"
+                    android:layout_marginTop="32dp"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/pm2_5_val"
+                        android:layout_width="44dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="25"
+                        android:textSize="14sp"
+                        android:textColor="#FEFEFE"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/pm10_val"
+                        android:layout_width="44dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="65"
+                        android:textSize="14sp"
+                        android:textColor="#FEFEFE"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        />
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/sunriseAndSunset"
+                android:layout_width="match_parent"
+                android:layout_height="133dp"
+                app:layout_constraintTop_toBottomOf="@id/airQuality"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="16dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp" >
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/sunrise"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toTopOf="@id/sunset"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/sunriseTime"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        android:text="日出时间"
+                        android:textColor="#FEFEFE"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/sunriseTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintBottom_toTopOf="@id/sunsetTime"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/sunrise"
+                        app:layout_constraintEnd_toStartOf="@id/sunriseIcon"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        android:text="06:18"
+                        android:textColor="#FEFEFE"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/sunset"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/sunrise"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/sunsetTime"
+                        android:layout_marginBottom="16dp"
+                        android:text="日落时间"
+                        android:textSize="22sp"
+                        android:textColor="#FEFEFE"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/sunsetTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/sunriseTime"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/sunset"
+                        app:layout_constraintEnd_toStartOf="@id/sunsetIcon"
+                        android:layout_marginBottom="16dp"
+                        android:text="19:10"
+                        android:textSize="22sp"
+                        android:textColor="#FEFEFE"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/inter_variablefont_opsz_wght"
+                        />
+
+                    <ImageView
+                        android:id="@+id/sunriseIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toTopOf="@id/sunsetIcon"
+                        app:layout_constraintStart_toEndOf="@id/sunriseTime"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="16dp"
+                        android:src="@drawable/urban_weather_sunrise"
+                        app:tint="@color/widely_used"
+                        />
+
+                    <ImageView
+                        android:id="@+id/sunsetIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/sunriseIcon"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/sunsetTime"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginBottom="16dp"
+                        android:src="@drawable/urban_weather_sunset"
+                        app:tint="@color/widely_used"
+                        />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/weatherReporter"
+                android:layout_width="match_parent"
+                android:layout_height="133dp"
+                app:layout_constraintTop_toBottomOf="@id/sunriseAndSunset"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="20dp"
+                android:backgroundTint="@color/night_tab"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="天气预报"
+                    android:textSize="28sp"
+                    android:textColor="#FEFEFE"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/inter_variablefont_opsz_wght"
+                    />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="16dp"
+                    android:src="@drawable/urban_weather_play"
+                    app:tint="#FEFEFE"
+                    />
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="bottom"
+                    android:src="@drawable/weather_reporter_earth"
+                    />
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/bottomTitle"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:background="@null">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            />
+    </com.google.android.material.appbar.MaterialToolbar>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
