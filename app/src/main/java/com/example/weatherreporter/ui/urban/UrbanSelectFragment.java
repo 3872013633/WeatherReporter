@@ -54,8 +54,7 @@ public class UrbanSelectFragment extends Fragment {
         binding.candidateRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new CandidateAdapter(new ArrayList<>());
         binding.candidateRecyclerView.setAdapter(adapter);
-
-        binding.candidateRecyclerView.setVisibility(View.INVISIBLE);
+        binding.candidateRecyclerView.setVisibility(View.GONE);
 
         binding.urbanSelectCancel.setOnClickListener(v -> {
             requireActivity().getSupportFragmentManager().popBackStack();
@@ -81,13 +80,18 @@ public class UrbanSelectFragment extends Fragment {
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (s.length() == 0) {
                     adapter.setData(Collections.emptyList());
-                    binding.candidateRecyclerView.setVisibility(View.INVISIBLE);
+                    binding.candidateRecyclerView.setVisibility(View.GONE);
                     binding.goodIdea.setVisibility(View.VISIBLE);
                 }
             }
 
             @Override
             public void afterTextChanged(Editable s) { }
+        });
+
+        binding.haikouUrban.setOnClickListener(v -> {
+            binding.urbanSelectEdit.setText("海口");
+            doSearch("海口");
         });
 
         binding.beijingUrban.setOnClickListener(v -> {
@@ -102,8 +106,8 @@ public class UrbanSelectFragment extends Fragment {
         });
 
         binding.moqiUrban.setOnClickListener(v -> {
-            binding.urbanSelectEdit.setText("莫力达瓦");
-            doSearch("莫力达瓦");
+            binding.urbanSelectEdit.setText("莫力达瓦达斡尔族自治旗");
+            doSearch("莫力达瓦达斡尔族自治旗");
         });
     }
 
@@ -113,7 +117,7 @@ public class UrbanSelectFragment extends Fragment {
             public void onResult(List<UrbanGson> data) {
                 if(data.size() != 0){
                     binding.candidateRecyclerView.setVisibility(View.VISIBLE);
-                    binding.goodIdea.setVisibility(View.INVISIBLE);
+                    binding.goodIdea.setVisibility(View.GONE);
                 }
                 adapter.setData(data);
             }

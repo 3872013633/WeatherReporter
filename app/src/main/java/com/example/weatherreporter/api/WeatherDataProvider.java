@@ -97,7 +97,7 @@ public class WeatherDataProvider {
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                Log.e("debug_log", "请求失败：" + e.getMessage());
+                Log.e("debug_log", "失败：" + e.getMessage());
             }
 
             @Override

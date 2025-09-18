@@ -79,18 +79,14 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/positioning_urban"
+                android:id="@+id/haikou_urban"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:backgroundTint="#F4F4F4"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"
-                android:text="定位城市"
+                android:text="海口"
                 android:textColor="#333333"
-                app:icon="@drawable/fragment_urban_select_gps"
-                app:iconGravity="textStart"
-                app:iconPadding="0dp"
-                app:iconTint="#3B9EFC"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/hot_urbans"
                 app:rippleColor="#FBFBFB" />
@@ -103,7 +99,7 @@
                 android:text="北京"
                 android:textColor="#333333"
                 app:layout_constraintEnd_toStartOf="@id/xian_urban"
-                app:layout_constraintStart_toEndOf="@id/positioning_urban"
+                app:layout_constraintStart_toEndOf="@id/haikou_urban"
                 app:layout_constraintTop_toBottomOf="@id/hot_urbans"
                 app:rippleColor="#FBFBFB" />
 
@@ -127,7 +123,7 @@
                 android:text="莫力达瓦达斡尔族自治旗"
                 android:textColor="#333333"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/positioning_urban"
+                app:layout_constraintTop_toBottomOf="@id/haikou_urban"
                 app:rippleColor="#FBFBFB" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
