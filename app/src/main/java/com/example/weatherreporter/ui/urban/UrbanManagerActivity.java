@@ -131,7 +131,7 @@ public class UrbanManagerActivity extends AppCompatActivity {
             binding.urbanEdit.setVisibility(INVISIBLE);
         });
 
-        binding.editFragment.delete.setOnClickListener(v -> {
+        binding.editFragment.getRoot().setOnClickListener(v -> {
             viewModel.deleteCheckedUrban();
             binding.finish.callOnClick();
         });

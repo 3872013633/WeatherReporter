@@ -170,7 +170,9 @@ public class UrbanViewModel extends ViewModel { // 用于保存用户添加的�
         });
 
         WeatherDataProvider.getDailyAPI(key, data -> {
-            dailyGsonList.addAll(data);
+            if (data != null && !data.isEmpty()) {
+                dailyGsonList.addAll(data);
+            }
             tryFinish.run();
         });
 

@@ -17,6 +17,8 @@ import com.example.weatherreporter.model.Details;
 import com.example.weatherreporter.model.Hourly;
 import com.example.weatherreporter.model.Urban;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 
 import java.io.IOException;
@@ -55,6 +57,13 @@ public class WeatherDataProvider {
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
                 String body = Objects.requireNonNull(response.body()).string();
+                JsonParser parser = new JsonParser();
+                JsonElement element = parser.parse(body);
+                if (!element.isJsonArray()) {
+                    Log.e("debug_log", "服务器返回错误：" + body);
+                    return;
+                }
+
                 Type listType = new TypeToken<List<UrbanGson>>(){}.getType();
                 urbanList.addAll(gson.fromJson(body, listType));
                 new Handler(Looper.getMainLooper()).post(() -> callBack.onResult(urbanList));
@@ -79,6 +88,13 @@ public class WeatherDataProvider {
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
                 String body = Objects.requireNonNull(response.body()).string();
+                JsonParser parser = new JsonParser();
+                JsonElement element = parser.parse(body);
+                if (!element.isJsonArray()) {
+                    Log.e("debug_log", "服务器返回错误：" + body);
+                    return;
+                }
+
                 Type listType = new TypeToken<List<HourlyGson>>(){}.getType();
                 hourlyList.addAll(gson.fromJson(body, listType));
                 new Handler(Looper.getMainLooper()).post(() -> callBack.onResult(hourlyList));
@@ -126,6 +142,13 @@ public class WeatherDataProvider {
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
                 String body = Objects.requireNonNull(response.body()).string();
+                JsonParser parser = new JsonParser();
+                JsonElement element = parser.parse(body);
+                if (!element.isJsonArray()) {
+                    Log.e("debug_log", "服务器返回错误：" + body);
+                    return;
+                }
+
                 Type listType = new TypeToken<List<DetailsGson>>(){}.getType();
                 detailsList.addAll(gson.fromJson(body, listType));
                 new Handler(Looper.getMainLooper()).post(() -> callBack.onResult(detailsList.get(0)));
